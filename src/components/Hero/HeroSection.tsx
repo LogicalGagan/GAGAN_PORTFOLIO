@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ChevronDown, Terminal, BrainCircuit, Linkedin } from 'lucide-react';
+import { ChevronDown, Terminal, BrainCircuit, Linkedin, FileDown } from 'lucide-react';
 import gsap from 'gsap';
 
 export function HeroSection() {
@@ -117,6 +117,11 @@ export function HeroSection() {
                         <div className={`absolute inset-0 h-full w-full -translate-x-full transition-all duration-300 group-hover:translate-x-0 group-hover:animate-shimmer
                ${activeSide === 'ai' ? 'bg-primary' : activeSide === 'web' ? 'bg-secondary' : 'bg-gray-300'}
             `} />
+                    </a>
+
+                    <a href="/resume.pdf" download="Gagan_GN_Resume.pdf" className="group px-8 py-4 border border-white/20 text-white font-bold uppercase tracking-widest rounded hover:bg-white/5 transition-all flex items-center gap-2 backdrop-blur-sm">
+                        <span>RESUME</span>
+                        <FileDown size={18} className="group-hover:translate-y-0.5 transition-transform" />
                     </a>
 
                     <a href="https://www.linkedin.com/in/gagan-gn-9148-msrit" target="_blank" rel="noopener noreferrer" className="group px-8 py-4 border border-white/20 text-white font-bold uppercase tracking-widest rounded hover:bg-white/5 transition-all flex items-center gap-2 backdrop-blur-sm">

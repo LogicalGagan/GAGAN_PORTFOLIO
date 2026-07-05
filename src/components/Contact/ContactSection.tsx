@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Send } from 'lucide-react';
+import { Mail, Linkedin, Github, Send, CheckCircle } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
 
 export function ContactSection() {
+    const [state, handleSubmit] = useForm('xwvdyqop');
+
     return (
         <section id="contact" className="relative w-full pt-32 pb-8 overflow-hidden z-10">
             <div className="max-w-4xl mx-auto px-6 relative z-10">
@@ -24,54 +27,75 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
 
                     {/* Contact Form */}
-                    <motion.form
-                        action="https://formspree.io/f/xqazbnvp"
-                        method="POST"
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        viewport={{ once: true }}
-                        className="flex flex-col gap-6"
-                    >
-                        <div className="relative group">
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Name"
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-secondary transition-colors"
-                                required
-                            />
-                            <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
-                        </div>
+                    <div className="relative min-h-[300px] flex items-center">
+                        {state.succeeded ? (
+                            <motion.div 
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="w-full flex flex-col items-center justify-center p-8 rounded-2xl border border-primary/30 bg-primary/5 backdrop-blur-md text-center"
+                            >
+                                <CheckCircle className="w-16 h-16 text-primary mb-4 animate-pulse" />
+                                <h3 className="text-2xl font-bold font-mono mb-2 text-primary">Transmission Succeeded</h3>
+                                <p className="text-gray-300 text-sm font-light">
+                                    Payload successfully routed to the telemetry node. I will review and follow up shortly.
+                                </p>
+                            </motion.div>
+                        ) : (
+                            <motion.form
+                                onSubmit={handleSubmit}
+                                initial={{ opacity: 0, x: -30 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.8, delay: 0.2 }}
+                                viewport={{ once: true }}
+                                className="w-full flex flex-col gap-6"
+                            >
+                                <div className="relative group">
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        placeholder="Name"
+                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-secondary transition-colors"
+                                        required
+                                    />
+                                    <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
+                                </div>
 
-                        <div className="relative group">
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Email Address"
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-secondary transition-colors"
-                                required
-                            />
-                            <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
-                        </div>
+                                <div className="relative group">
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        placeholder="Email Address"
+                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-secondary transition-colors"
+                                        required
+                                    />
+                                    <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-400 text-xs mt-1 font-mono" />
+                                    <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
+                                </div>
 
-                        <div className="relative group">
-                            <textarea
-                                name="message"
-                                placeholder="Message"
-                                rows={4}
-                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-secondary transition-colors resize-none"
-                                required
-                            />
-                            <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
-                        </div>
+                                <div className="relative group">
+                                    <textarea
+                                        name="message"
+                                        placeholder="Message"
+                                        rows={4}
+                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-secondary transition-colors resize-none"
+                                        required
+                                    />
+                                    <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-400 text-xs mt-1 font-mono" />
+                                    <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity" />
+                                </div>
 
-                        <button type="submit" className="group relative w-full overflow-hidden rounded-lg bg-secondary/20 px-4 py-3 text-secondary font-bold font-mono border border-secondary/50 hover:bg-secondary/30 transition-colors flex items-center justify-center gap-2">
-                            <span className="relative z-10">Transmit Payload</span>
-                            <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform relative z-10" />
-                            <div className="absolute inset-0 h-full w-full bg-white/10 -translate-x-full group-hover:animate-shimmer" />
-                        </button>
-                    </motion.form>
+                                <button 
+                                    type="submit" 
+                                    disabled={state.submitting}
+                                    className="group relative w-full overflow-hidden rounded-lg bg-secondary/20 px-4 py-3 text-secondary font-bold font-mono border border-secondary/50 hover:bg-secondary/30 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    <span className="relative z-10">{state.submitting ? 'Transmitting...' : 'Transmit Payload'}</span>
+                                    <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform relative z-10" />
+                                    <div className="absolute inset-0 h-full w-full bg-white/10 -translate-x-full group-hover:animate-shimmer" />
+                                </button>
+                            </motion.form>
+                        )}
+                    </div>
 
                     {/* Social Links & Info */}
                     <motion.div
@@ -113,6 +137,18 @@ export function ContactSection() {
                                 <div>
                                     <h4 className="font-bold text-lg">GitHub</h4>
                                     <p className="text-gray-500 font-mono text-sm">View Source Code</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm group hover:border-secondary/50 transition-colors">
+                            <a href="/resume.pdf" download="Gagan_GN_Resume.pdf" className="flex items-center gap-4 text-gray-300 hover:text-white">
+                                <div className="p-3 bg-white/5 rounded-full text-secondary group-hover:scale-110 transition-transform">
+                                    <Send size={24} className="rotate-90" />
+                                </div>
+                                <div>
+                                    <h4 className="font-bold text-lg">Resume</h4>
+                                    <p className="text-gray-500 font-mono text-sm">Download PDF Diagnostics</p>
                                 </div>
                             </a>
                         </div>

@@ -37,14 +37,16 @@ export function TerminalConsole() {
                 output = (
                     <div className="flex flex-col gap-1">
                         <span className="text-primary">Available commands:</span>
-                        <span>- <span className="text-secondary">run nids</span> : Deploy Intrusion Detection System</span>
-                        <span>- <span className="text-secondary">npm start saas</span> : Launch Team Management Platform</span>
-                        <span>- <span className="text-secondary">run ai-resume</span> : Initialize Resume Analyzer Model</span>
-                        <span>- <span className="text-secondary">cat skills.txt</span> : Print core competencies</span>
-                        <span>- <span className="text-secondary">cd timeline</span> : View education & experience</span>
-                        <span>- <span className="text-secondary">ping contact</span> : Ping the contact server</span>
-                        <span>- <span className="text-secondary">clear</span> : Clear console output</span>
-                        <span>- <span className="text-secondary">sudo</span> : ??</span>
+                        <span>- <span className="text-secondary">run crowdguard</span> : Deploy Real-Time Crowd Safety AI pipeline</span>
+                        <span>- <span className="text-secondary">run devduel</span> : Initialize Matchmaking Arena & Sandbox Execution</span>
+                        <span>- <span className="text-secondary">run candor</span> : Run Forensic Financial Narrative Drift Agent</span>
+                        <span>- <span className="text-secondary">run nexus</span> : Boot Multimodal Desktop Intelligent Automator</span>
+                        <span>- <span className="text-secondary">run ciphersight</span> : Spin up CNN Encrypted Network Silhouette Classifier</span>
+                        <span>- <span className="text-secondary">run autocorrect</span> : Load system-wide local typo-correction tray helper</span>
+                        <span>- <span className="text-secondary">cat skills.txt</span> : Print updated core competencies</span>
+                        <span>- <span className="text-secondary">cd timeline</span> : View education & experience history</span>
+                        <span>- <span className="text-secondary">ping contact</span> : Ping the contact connection server</span>
+                        <span>- <span className="text-secondary">clear</span> : Clear console logs</span>
                     </div>
                 );
                 break;
@@ -52,20 +54,83 @@ export function TerminalConsole() {
                 setLogs([]);
                 setInput('');
                 return;
-            case 'run nids':
-            case 'npm start saas':
-            case 'run ai-resume':
-                output = <span className="text-primary italic">Execution complete. <a href="#projects" className="text-secondary underline hover:text-white transition-colors">View in Projects Matrix →</a></span>;
+            case 'run crowdguard':
+                output = (
+                    <div className="flex flex-col gap-1 text-red-400">
+                        <span>[CROWDGUARD ENGINE INITIATING...]</span>
+                        <span>&gt; Buffering async edge stream @ 15Hz... DONE.</span>
+                        <span>&gt; Loading YOLOv8-Pose & ByteTrack anchors... DONE.</span>
+                        <span>&gt; Telemetry projection broadcast mapping to client dashboard.</span>
+                        <span className="text-primary italic">Execution complete. <a href="https://github.com/LogicalGagan/CrowdGuard" target="_blank" rel="noopener noreferrer" className="text-secondary underline hover:text-white transition-colors">View Source Repository →</a></span>
+                    </div>
+                );
+                break;
+            case 'run devduel':
+                output = (
+                    <div className="flex flex-col gap-1 text-blue-400">
+                        <span>[DEVDUEL SYSTEM INITIATING...]</span>
+                        <span>&gt; Redis matchmaking pool configured: listening for concurrent sockets.</span>
+                        <span>&gt; Starting sandbox docker containers for Judge0 compilation... DONE.</span>
+                        <span>&gt; BullMQ queue initialized. Ready to evaluate 90 submissions / 7s.</span>
+                        <span className="text-primary italic">Execution complete. <a href="https://github.com/LogicalGagan/DevDuel" target="_blank" rel="noopener noreferrer" className="text-secondary underline hover:text-white transition-colors">View Source Repository →</a></span>
+                    </div>
+                );
+                break;
+            case 'run candor':
+                output = (
+                    <div className="flex flex-col gap-1 text-emerald-400">
+                        <span>[CANDOR AGENT COMMENCING PARSE...]</span>
+                        <span>&gt; Connecting to SEC EDGAR API... Connection secure.</span>
+                        <span>&gt; Extracting executive earnings transcripts... DONE.</span>
+                        <span>&gt; Running narrative-divergence validation agents...</span>
+                        <span>&gt; STATUS: Alignment Rated [Contradicted / Credibility Drift Flagged].</span>
+                        <span className="text-primary italic">Execution complete. <a href="https://github.com/LogicalGagan/Candor" target="_blank" rel="noopener noreferrer" className="text-secondary underline hover:text-white transition-colors">View Source Repository →</a></span>
+                    </div>
+                );
+                break;
+            case 'run nexus':
+                output = (
+                    <div className="flex flex-col gap-1 text-purple-400">
+                        <span>[NEXUS INTELLIGENCE ONLINE...]</span>
+                        <span>&gt; Loading Moondream2 Local Vision weights... DONE.</span>
+                        <span>&gt; Mounting native Windows COM bindings (Excel/Outlook)... DONE.</span>
+                        <span>&gt; Voice processing via Faster-Whisper: READY (PTT listening).</span>
+                        <span>&gt; Self-healing recovery loops: ACTIVE.</span>
+                        <span className="text-primary italic">Execution complete. <a href="https://github.com/LogicalGagan/Nexus" target="_blank" rel="noopener noreferrer" className="text-secondary underline hover:text-white transition-colors">View Source Repository →</a></span>
+                    </div>
+                );
+                break;
+            case 'run ciphersight':
+                output = (
+                    <div className="flex flex-col gap-1 text-amber-500">
+                        <span>[CIPHERSIGHT CLASSIFIER SPINNING UP...]</span>
+                        <span>&gt; Activating Scapy live Wi-Fi adapter interceptor...</span>
+                        <span>&gt; Reconstructing packet flow 5-tuple time series silhouettes...</span>
+                        <span>&gt; Pipeline loaded: 1D-CNN Sequence Classifier (91.31% Accuracy).</span>
+                        <span>&gt; VPN signature overhead simulation: ENABLED.</span>
+                        <span className="text-primary italic">Execution complete. <a href="https://github.com/LogicalGagan/CipherSight" target="_blank" rel="noopener noreferrer" className="text-secondary underline hover:text-white transition-colors">View Source Repository →</a></span>
+                    </div>
+                );
+                break;
+            case 'run autocorrect':
+                output = (
+                    <div className="flex flex-col gap-1 text-indigo-400">
+                        <span>[AUTOCORRECT SERVICE STARTING...]</span>
+                        <span>&gt; Registering global low-level keyboard listener (pynput)...</span>
+                        <span>&gt; Spinning up SymSpell typostat dictionary engine... DONE.</span>
+                        <span>&gt; System tray control daemon loaded. Offline, zero-latency corrections active.</span>
+                        <span className="text-primary italic">Execution complete. <a href="https://github.com/LogicalGagan/AutoCorrect" target="_blank" rel="noopener noreferrer" className="text-secondary underline hover:text-white transition-colors">View Source Repository →</a></span>
+                    </div>
+                );
                 break;
             case 'cat skills.txt':
                 output = (
                     <div className="flex flex-col gap-1 text-gray-300 ml-4 border-l-2 border-primary/30 pl-4 py-2">
                         <span className="text-primary font-bold mb-2">[ CORE_COMPETENCIES ]</span>
-                        <span>&gt; <span className="text-white">LANGUAGES:</span> Python, JavaScript/TypeScript, C/C++, SQL, HTML/CSS</span>
-                        <span>&gt; <span className="text-white">AI & ML:</span> TensorFlow, PyTorch, Scikit-Learn, Pandas, NumPy, NLP</span>
-                        <span>&gt; <span className="text-white">FRONTEND:</span> React.js, Next.js, Tailwind CSS, Three.js, Framer Motion</span>
-                        <span>&gt; <span className="text-white">BACKEND:</span> Node.js, Express, Django, PostgreSQL, MongoDB, Redis</span>
-                        <span>&gt; <span className="text-white">TOOLS:</span> Git, Docker, Linux/Bash, AWS, Vercel</span>
+                        <span>&gt; <span className="text-white">LANGUAGES:</span> Python, C++, JavaScript, SQL</span>
+                        <span>&gt; <span className="text-white">DATA ANALYTICS & VIS:</span> Pandas, NumPy, SQL (PostgreSQL/SQLite)</span>
+                        <span>&gt; <span className="text-white">FRAMEWORKS & TOOLS:</span> React, Node.js, Express, Next.js, FastAPI, WebSockets, Git, GitHub, Docker, Redis, BullMQ</span>
+                        <span>&gt; <span className="text-white">CORE CS:</span> Software Development Life Cycle (SDLC), Agile, DSA, DBMS, OOP</span>
                     </div>
                 );
                 break;
@@ -78,11 +143,11 @@ export function TerminalConsole() {
                 break;
             case 'sudo':
             case 'sudo su':
-                output = <span className="text-red-500 font-bold">ACCESS DENIED. This incident will be reported.</span>;
+                output = <span className="text-red-500 font-bold">ACCESS DENIED. You have attempted unauthorized things. This incident will be reported.</span>;
                 isError = true;
                 break;
             case 'whoami':
-                output = <span className="text-primary">guest@gagan-portfolio. You are a visitor exploring the portfolio of a Full-Stack Web & AI Developer.</span>;
+                output = <span className="text-primary">guest@gagan-portfolio. You are exploring the portfolio of a Software Developer & AI/ML undergrad.</span>;
                 break;
             default:
                 output = <span>Command not found: {cmd}. Type 'help' for available commands.</span>;
@@ -125,7 +190,7 @@ export function TerminalConsole() {
                     </div>
 
                     {/* Terminal Body */}
-                    <div ref={containerRef} data-lenis-prevent="true" className="p-6 font-mono text-sm md:text-base h-[400px] overflow-y-auto scrollbar-hide text-gray-300">
+                    <div ref={containerRef} data-lenis-prevent className="p-6 font-mono text-sm md:text-base h-[400px] overflow-y-auto scrollbar-hide text-gray-300">
                         {/* Startup Text */}
                         <div className="mb-6 opacity-70">
                             <p>Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0-40-generic x86_64)</p>

@@ -4,26 +4,26 @@ import { Calendar } from 'lucide-react';
 
 const timelineData = [
     {
-        year: "2023",
-        title: "Pre-University Course (PUC) — Computer Science",
-        org: "Sri Venkataramana PU College, Kundapur",
-        description: "Percentage: 96.64%. Strong foundation in programming and mathematics.",
+        year: "Feb 2026 – Present",
+        title: "Software Developer Intern",
+        org: "Sovely (B2B E-Commerce Marketplace)",
+        description: "Architecting MERN stack applications, designing database schemas, engineering low-latency REST APIs, and resolving concurrency bottlenecks in cross-functional Agile sprints.",
         color: "#3b82f6", // electric blue
         align: "left"
     },
     {
         year: "Expected 2027",
-        title: "B.E. Computer Science (AI & ML)",
+        title: "B.E. Computer Science & Eng (AI & ML)",
         org: "Ramaiah Institute of Technology, Bengaluru",
         description: "CGPA: 9.67 / 10.00. Deep dive into algorithms, machine learning, and core computer science.",
         color: "#a855f7", // cyber purple
         align: "right"
     },
     {
-        year: "2024",
-        title: "Data Analyst Trainee",
-        org: "Ramaiah Institute of Technology",
-        description: "Performed data preprocessing, cleaning, and exploratory analysis using Pandas and NumPy. Created visualizations using Matplotlib.",
+        year: "2023",
+        title: "Pre-University Course (PUC) — Computer Science",
+        org: "Sri Venkataramana PU College, Kundapur",
+        description: "Percentage: 96.64%. Strong foundation in programming and mathematics.",
         color: "#4ade80", // neon green
         align: "left"
     }

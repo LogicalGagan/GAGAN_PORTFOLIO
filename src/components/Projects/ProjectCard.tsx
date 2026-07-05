@@ -8,11 +8,12 @@ interface ProjectProps {
     tags: string[];
     features: string[];
     color: string;
+    githubUrl?: string;
     status?: string;
     delay?: number;
 }
 
-export function ProjectCard({ title, description, tags, features, color, status, delay = 0 }: ProjectProps) {
+export function ProjectCard({ title, description, tags, features, color, githubUrl, status, delay = 0 }: ProjectProps) {
     const ref = useRef<HTMLDivElement>(null);
     const [isHovered, setIsHovered] = useState(false);
 
@@ -81,16 +82,18 @@ export function ProjectCard({ title, description, tags, features, color, status,
                     }}
                 />
 
-                <div style={{ transform: "translateZ(20px)" }} className="relative z-10 flex flex-col h-full pointer-events-none">
+                <div style={{ transform: "translateZ(20px)" }} className="relative z-10 flex flex-col h-full">
                     <div className="flex justify-between items-start mb-4">
-                        <h3 className="text-2xl font-bold font-mono tracking-tight" style={{ color }}>{title}</h3>
-                        <div className="flex items-center gap-3 pointer-events-auto">
+                        <a href={githubUrl || "https://github.com/LogicalGagan?tab=repositories"} target="_blank" rel="noopener noreferrer" className="hover:underline hover:opacity-80 transition-opacity">
+                            <h3 className="text-2xl font-bold font-mono tracking-tight" style={{ color }}>{title}</h3>
+                        </a>
+                        <div className="flex items-center gap-3">
                             {status && (
                                 <span className="px-2 py-0.5 text-[0.65rem] font-bold font-mono tracking-wider rounded border border-white/20 whitespace-nowrap" style={{ color: color, backgroundColor: `${color}10`, borderColor: `${color}30` }}>
                                     {status}
                                 </span>
                             )}
-                            <a href="https://github.com/LogicalGagan?tab=repositories" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors relative z-50">
+                            <a href={githubUrl || "https://github.com/LogicalGagan?tab=repositories"} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors relative z-50">
                                 <Github size={20} />
                             </a>
                         </div>

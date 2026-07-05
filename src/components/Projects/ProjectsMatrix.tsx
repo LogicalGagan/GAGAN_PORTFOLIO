@@ -3,76 +3,82 @@ import { motion } from 'framer-motion';
 
 const projects = [
     {
-        title: "Intelligent NIDS",
-        description: "Real-time network intrusion detection system to analyze live traffic and identify malicious activities securely.",
+        title: "CrowdGuard",
+        description: "Real-Time Edge AI Crowd Safety & Analytics System. Built a 5-layer edge vision pipeline using a multi-threaded asynchronous frame buffer mechanism, optimizing data ingestion throughput with absolute zero visual frame lag.",
         features: [
-            "Packet capture & protocol analysis (TCP/IP)",
-            "Security rule evaluation for threat monitoring",
-            "Machine learning for anomaly detection (DoS, probing)"
+            "Analytical Telemetry: Integrated a YOLOv8-Pose network with a tracking engine (ByteTrack) to parse complex spatial coordinates.",
+            "Dashboard Visualization: Orchestrated a high-speed FastAPI backend broadcasting 15Hz analytical JSON metadata.",
+            "Digital Twin Minimap: Renders an interactive React dashboard showing top-down real-time coordinate projections."
         ],
-        tags: ["Python", "Machine Learning", "Networking"],
+        tags: ["Python", "YOLOv8", "FastAPI", "React", "ByteTrack"],
         color: "#ef4444", // Cyberpunk Red
-        status: "PROPRIETARY"
+        status: "ACTIVE",
+        githubUrl: "https://github.com/LogicalGagan/CrowdGuard"
     },
     {
-        title: "Team Management SaaS",
-        description: "Full-featured team productivity platform (Mini Jira/Notion) for managing projects, tasks, and collaboration.",
+        title: "DevDuel",
+        description: "High-performance, real-time competitive programming platform designed to host large-scale contests and 1v1 coding battles. Engineered real-time matchmaking arena sustaining over 2,000+ concurrent stateful connections.",
         features: [
-            "Authentication & role-based access control",
-            "Interactive Kanban board with drag-and-drop",
-            "Activity logs, deadlines, priorities & comments"
+            "Matchmaking Arena: Skill-based matchmaking system powered by Redis to find opponents in seconds.",
+            "Secure Code Execution: Multi-language isolated code execution pipeline using containerized Docker Judge0.",
+            "Scalable Queuing: Automated background grading tasks using a Redis-backed BullMQ task queue, evaluating 90+ tasks under 7s."
         ],
-        tags: ["Next.js", "TypeScript", "Tailwind", "Prisma"],
+        tags: ["React 19", "Node.js", "Redis", "BullMQ", "Docker", "Socket.io"],
         color: "#3b82f6", // Electric Blue
-        status: "BETA"
+        status: "LIVE",
+        githubUrl: "https://github.com/LogicalGagan/DevDuel"
     },
     {
-        title: "AI Resume Analyzer",
-        description: "An AI-powered resume analysis platform with seamless authentication and a clean, reusable UI.",
+        title: "Candor",
+        description: "Autonomous multi-agent forensic analysis system designed to detect 'credibility drift' in public companies by cross-checking management narratives against SEC filings.",
         features: [
-            "Resume upload and decentralized storage",
-            "Candidate-job matching using intelligent AI evaluations",
-            "Real-time feedback generation and scoring"
+            "Narrative Divergence: Cross-checks earnings call transcripts against quarterly and annual regulatory statements (10-Q/10-K).",
+            "Structured Claims: Parses transcripts into structured falsifiable claims using specialized LLM agents.",
+            "Financial Auditing: Computes corresponding financial ratios and rates management statements as Confirmed or Contradicted."
         ],
-        tags: ["React", "TypeScript", "Puter.js", "AI Models"],
-        color: "#a855f7", // Cyberpunk Purple
-        status: "IN DEVELOPMENT"
-    },
-    {
-        title: "NeuroVision Medical Dashboard",
-        description: "A full-stack diagnostic platform integrating a custom CNN model to analyze MRI scans for early anomaly detection in real-time.",
-        features: [
-            "DICOM Viewer with WebGL rendering",
-            "Real-time Inference using TensorFlow.js",
-            "Doctor Note Syncing via WebSockets"
-        ],
-        tags: ["React", "TensorFlow.js", "Node.js", "PostgreSQL"],
+        tags: ["Python", "Multi-Agent System", "SEC EDGAR", "LLMs", "Streamlit"],
         color: "#10b981", // Emerald
-        status: "ARCHIVED"
+        status: "STABLE",
+        githubUrl: "https://github.com/LogicalGagan/Candor"
     },
     {
-        title: "FinSight Predictive Analytics",
-        description: "Algorithmic trading dashboard that ingests live market data and uses LSTM networks to forecast short-term asset volatility.",
+        title: "Nexus",
+        description: "Self-healing AI agent designed for advanced Windows automation. Combines Local Vision, Speech-to-Text, and COM/PowerShell integrations to act as a truly autonomous desktop assistant.",
         features: [
-            "Live WebSockets for market feeds",
-            "Time-series Forecasting with PyTorch",
-            "Interactive Charts with Recharts"
+            "Self-Healing GUI: Automatically captures screen on failure, diagnoses error using Moondream2, and rewrites plan.",
+            "Jarvis Mode: Real-time voice interface using Faster-Whisper for recognition and pyttsx3 for offline TTS.",
+            "Human Behavior Engine: Implements natural mouse movements, scrolling, and visual click detection."
         ],
-        tags: ["PyTorch", "Next.js", "Redis", "Tailwind"],
-        color: "#6366f1", // Indigo
-        status: "PROPRIETARY"
+        tags: ["Python", "Moondream2", "Whisper", "COM API", "Playwright"],
+        color: "#a855f7", // Cyberpunk Purple
+        status: "EVOLVING",
+        githubUrl: "https://github.com/LogicalGagan/Nexus"
     },
     {
-        title: "Sentinel Auto-Moderator",
-        description: "A highly scalable moderation bot relying on heavy NLP transformers to detect toxic speech and spam across platforms.",
+        title: "CipherSight",
+        description: "Real-time network traffic classification system that identifies active applications (Streaming, Video, Downloads, Malware) without decrypting or inspecting packet payloads, working even behind VPNs.",
         features: [
-            "Zero-shot Classification",
-            "Webhook Integration",
-            "Admin Analytics Panel"
+            "1D-CNN Sequence Classifier: Classifies traffic within 1-2 seconds using PyTorch on packet size and direction sequences.",
+            "VPN Silhouetting: Generative data augmentation pipeline simulating VPN routing delays and headers (91.31% accuracy).",
+            "Real-time Scapy Capture: Reconstructs 5-tuple flow statistics and feeds them to Random Forest and Deep Learning models."
         ],
-        tags: ["HuggingFace", "Python", "Express", "React"],
+        tags: ["PyTorch", "Scapy", "Streamlit", "1D-CNN", "Random Forest"],
         color: "#f59e0b", // Orange
-        status: "ACTIVE MODEL"
+        status: "PRODUCTION",
+        githubUrl: "https://github.com/LogicalGagan/CipherSight"
+    },
+    {
+        title: "AutoCorrect",
+        description: "Lightweight, offline system-wide typo-correction assistant for Windows. Listens to keys globally and corrects common typing mistakes instantly upon Space or Enter keystrokes.",
+        features: [
+            "Local Correction Engine: Uses symspellpy for ultra-fast local spelling suggestions without sending data online.",
+            "System Tray Integration: Lightweight tray icon control built using pystray, with a settings window via tkinter.",
+            "Key Interception: Low-overhead key listening using pynput to capture words in real time."
+        ],
+        tags: ["Python", "symspellpy", "pynput", "pystray", "tkinter"],
+        color: "#6366f1", // Indigo
+        status: "ACTIVE",
+        githubUrl: "https://github.com/LogicalGagan/AutoCorrect"
     }
 ];
 
@@ -104,7 +110,7 @@ export function ProjectsMatrix() {
                         <ProjectCard
                             key={index}
                             {...project}
-                            delay={index * 0.2}
+                            delay={index * 0.1}
                         />
                     ))}
                 </div>
